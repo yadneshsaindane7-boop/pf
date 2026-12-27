@@ -1,327 +1,243 @@
 /* =============================================================================
-   WAYFINDER — PORTFOLIO SCRIPT (PRODUCTION STABLE)
-   =============================================================================
-   No external libraries. Everything below is vanilla JS, organized into
-   small independent modules that each `init()` themselves at the bottom
-   of the file. Disable any module by commenting out its init() call.
+   YADNESH SAINDANE — PORTFOLIO INTERACTIVE SCRIPT
    ============================================================================= */
 
 (function () {
   'use strict';
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
-
   /* ---------------------------------------------------------------------
-     MODULE: Preloader
-     Fakes a short, deterministic-feeling load by counting 0→100, then
-     fades the overlay out and unlocks page scroll.
-     --------------------------------------------------------------------- */
-  function initPreloader() {
-    const el = document.getElementById('preloader');
-    const pctEl = document.getElementById('preloaderPct');
-    if (!el) return;
-
-    document.body.style.overflow = 'hidden';
-    let pct = 0;
-    const duration = reduceMotion ? 200 : 1500;
-    const start = performance.now();
-
-    function tick(now) {
-      const t = Math.min(1, (now - start) / duration);
-      pct = Math.floor(t * 100);
-      if (pctEl) pctEl.textContent = pct;
-      if (t < 1) {
-        requestAnimationFrame(tick);
-      } else {
-        el.classList.add('is-done');
-        document.body.style.overflow = '';
-      }
-    }
-    requestAnimationFrame(tick);
-  }
-
-  /* ---------------------------------------------------------------------
-     MODULE: Scroll progress bar
+     1. SCROLL PROGRESS BAR
      --------------------------------------------------------------------- */
   function initScrollProgress() {
-    const fill = document.getElementById('scrollFill');
-    if (!fill) return;
-    function update() {
-      const h = document.documentElement;
-      const scrolled = h.scrollTop;
-      const max = h.scrollHeight - h.clientHeight;
-      const pct = max > 0 ? (scrolled / max) * 100 : 0;
-      fill.style.width = pct + '%';
+    const bar = document.getElementById('scrollBarFill');
+    if (!bar) return;
+
+    function onScroll() {
+      const doc = document.documentElement;
+      const scrolled = doc.scrollTop || document.body.scrollTop;
+      const total = doc.scrollHeight - doc.clientHeight;
+      const pct = total > 0 ? (scrolled / total) * 100 : 0;
+      bar.style.width = pct + '%';
     }
-    document.addEventListener('scroll', update, { passive: true });
-    update();
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   /* ---------------------------------------------------------------------
-      MODULE: Custom cursor + canvas comet trail
-      --------------------------------------------------------------------- */
-  function initCursor() {
-    if (isTouch) return;
-    const cursor = document.getElementById('cursor');
-    const canvas = document.getElementById('cursorTrail');
-    if (!cursor || !canvas) return;
-    const ctx = canvas.getContext('2d');
-
-    let w, h;
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    let mx = w / 2, my = h / 2;
-    const particles = [];
-
-    window.addEventListener('mousemove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      cursor.style.transform = `translate(${mx}px, ${my}px)`;
-      if (!reduceMotion) {
-        particles.push({ x: mx, y: my, life: 1 });
-        if (particles.length > 40) particles.shift();
-      }
-      
-      const target = e.target;
-      const interactive = target.closest('a, button, .orbit__node, input, textarea, .magnetic, .tilt');
-      cursor.classList.toggle('is-active', !!interactive);
-    });
-
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.life -= 0.035;
-        if (p.life <= 0) { particles.splice(i, 1); continue; }
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.2 * p.life, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(125, 249, 255, ${p.life * 0.5})`;
-        ctx.fill();
-      }
-      requestAnimationFrame(draw);
-    }
-    if (!reduceMotion) requestAnimationFrame(draw);
-  }
-
-  /* ---------------------------------------------------------------------
-     MODULE: Constellation nav
+     2. NAVIGATION, SCROLLSPY & MOBILE DRAWER
      --------------------------------------------------------------------- */
-  function initConstellationNav() {
-    const sections = Array.from(document.querySelectorAll('main > section[id]'));
-    const links = Array.from(document.querySelectorAll('.constellation__list a'));
-    const progressLine = document.getElementById('constellationProgress');
+  function initNavigation() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link, .mobile-menu-drawer a');
 
-    if (sections.length && links.length) {
-      const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+    if (sections.length && navLinks.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    const toggleBtn = document.getElementById('mobileMenuBtn');
+    const drawer = document.getElementById('mobileMenu');
+
+    if (toggleBtn && drawer) {
+      function toggleMenu(forceState) {
+        const isOpen = typeof forceState === 'boolean'
+          ? forceState
+          : !drawer.classList.contains('open');
+
+        drawer.classList.toggle('open', isOpen);
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+        drawer.setAttribute('aria-hidden', String(!isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      }
+
+      toggleBtn.addEventListener('click', () => toggleMenu());
+      drawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => toggleMenu(false));
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) {
+          toggleMenu(false);
+          toggleBtn.focus();
+        }
+      });
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+     3. CURSOR SPOTLIGHT ON CARDS
+     --------------------------------------------------------------------- */
+  function initSpotlightCards() {
+    const cards = document.querySelectorAll('.spotlight-card');
+    if (!cards.length) return;
+
+    cards.forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     3b. SMOOTH SCROLL REVEAL
+     --------------------------------------------------------------------- */
+  function initScrollReveal() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const targets = document.querySelectorAll('.project-card, .lab-card, .timeline-item, .skill-category, .edu-card, .rec-item');
+    if (!targets.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            links.forEach(l => l.classList.remove('is-active'));
-            const link = map.get(entry.target.id);
-            if (link) link.classList.add('is-active');
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
           }
         });
-      }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-      sections.forEach(s => observer.observe(s));
-    }
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
 
-    function updateProgressLine() {
-      if (!progressLine) return;
-      const h = document.documentElement;
-      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
-      progressLine.setAttribute('y2', pct + '%');
-    }
-    document.addEventListener('scroll', updateProgressLine, { passive: true });
-    updateProgressLine();
+    targets.forEach((el) => {
+      el.classList.add('reveal-ready');
+      observer.observe(el);
+    });
+  }
 
-    // Mobile menu
-    const toggle = document.getElementById('menuToggle');
-    const menu = document.getElementById('mobileMenu');
-    if (toggle && menu) {
-      toggle.addEventListener('click', () => {
-        const open = menu.classList.toggle('is-open');
-        toggle.setAttribute('aria-expanded', String(open));
-        menu.setAttribute('aria-hidden', String(!open));
+  /* ---------------------------------------------------------------------
+     4. PROJECT CATEGORY FILTERS
+     --------------------------------------------------------------------- */
+  function initProjectFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#projectsGrid .project-card');
+    if (!filterBtns.length || !cards.length) return;
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+
+        cards.forEach((card) => {
+          const cats = (card.dataset.category || '').split(' ');
+          const match = filter === 'all' || cats.includes(filter);
+          card.classList.toggle('hidden', !match);
+        });
       });
-      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-        menu.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-        menu.setAttribute('aria-hidden', 'true');
-      }));
-    }
-  }
-
-  /* ---------------------------------------------------------------------
-     MODULE: Hero starfield + contour parallax
-     --------------------------------------------------------------------- */
-  function initHero() {
-    const field = document.getElementById('heroField');
-    if (field) {
-      const count = window.innerWidth < 640 ? 26 : 60;
-      const frag = document.createDocumentFragment();
-      for (let i = 0; i < count; i++) {
-        const dot = document.createElement('span');
-        dot.style.left = Math.random() * 100 + '%';
-        dot.style.top = Math.random() * 100 + '%';
-        dot.style.animationDelay = (Math.random() * 4) + 's';
-        dot.style.opacity = (0.2 + Math.random() * 0.6).toFixed(2);
-        frag.appendChild(dot);
-      }
-      field.appendChild(frag);
-    }
-
-    if (reduceMotion || isTouch) return;
-    const hero = document.querySelector('.hero');
-    const contour = document.getElementById('contourPath');
-    const nameLine = document.querySelector('.hero__name-line');
-    if (!hero) return;
-
-    hero.addEventListener('mousemove', (e) => {
-      const rect = hero.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width - 0.5;
-      const py = (e.clientY - rect.top) / rect.height - 0.5;
-
-      if (contour) {
-        contour.style.transform = `translate(${px * 24}px, ${py * 16}px)`;
-      }
-      if (nameLine) {
-        nameLine.style.transform = `translate(${px * 10}px, ${py * 6}px)`;
-      }
     });
   }
 
   /* ---------------------------------------------------------------------
-     MODULE: Reveal-on-scroll
+     5. TOAST & COPY EMAIL
      --------------------------------------------------------------------- */
-  function initReveal() {
-    const items = document.querySelectorAll('.reveal-up');
-    if (!items.length) return;
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
 
-    if (reduceMotion) {
-      items.forEach(el => el.classList.add('is-visible'));
-      return;
-    }
-
-    const groups = new Map();
-    items.forEach(el => {
-      const parent = el.parentElement;
-      if (!groups.has(parent)) groups.set(parent, 0);
-      const idx = groups.get(parent);
-      el.style.setProperty('--stagger', Math.min(idx, 6));
-      groups.set(parent, idx + 1);
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
+  function initCopyEmail() {
+    document.querySelectorAll('.copy-email-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.email || 'yadneshsaindane7@gmail.com';
+        try {
+          await navigator.clipboard.writeText(email);
+          showToast('Copied ' + email + ' to clipboard');
+        } catch {
+          showToast('Email: ' + email);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-
-    items.forEach(el => observer.observe(el));
-  }
-
-  /* ---------------------------------------------------------------------
-     MODULE: Magnetic buttons (STABLE LINK EXCLUSION)
-     --------------------------------------------------------------------- */
-  function initMagnetic() {
-    if (reduceMotion || isTouch) return;
-    const els = document.querySelectorAll('.magnetic');
-    els.forEach(el => {
-      el.addEventListener('mousemove', (e) => {
-        // Safe check: If the cursor is floating over an anchor navigation text link, don't trap pointer event calculations
-        if (e.target.tagName.toLowerCase() === 'a') return;
-        
-        const r = el.getBoundingClientRect();
-        const x = e.clientX - r.left - r.width / 2;
-        const y = e.clientY - r.top - r.height / 2;
-        el.style.transform = `translate(${x * 0.22}px, ${y * 0.32}px)`;
-      });
-      el.addEventListener('mouseleave', () => {
-        el.style.transform = '';
-      });
     });
   }
 
   /* ---------------------------------------------------------------------
-     MODULE: Tilt effect on cards (STABLE LINK EXCLUSION)
-     --------------------------------------------------------------------- */
-  function initTilt() {
-    if (reduceMotion || isTouch) return;
-    const els = document.querySelectorAll('.tilt');
-    els.forEach(el => {
-      el.addEventListener('mousemove', (e) => {
-        // Safe check: If the user hovers/clicks inside a real active anchor link, halt coordinate modification loops
-        if (e.target.closest('a')) {
-          el.style.transform = '';
-          return;
-        }
-        
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transform = `perspective(800px) rotateX(${py * -6}deg) rotateY(${px * 8}deg) translateZ(0)`;
-      });
-      el.addEventListener('mouseleave', () => {
-        el.style.transform = '';
-      });
-    });
-  }
-
-  /* ---------------------------------------------------------------------
-     MODULE: Contact form (Formspree)
+     6. CONTACT DESK (INQUIRY PILLS, FORMSPREE + MAILTO FALLBACK)
      --------------------------------------------------------------------- */
   function initContactForm() {
     const form = document.getElementById('contactForm');
-    const note = document.getElementById('contactNote');
-    const submitBtn = document.getElementById('contactSubmit');
-    const btnLabel = submitBtn ? submitBtn.querySelector('.btn__label') : null;
-    if (!form) return;
+    const status = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('formSubmitBtn');
+    const btnLabel = submitBtn ? submitBtn.querySelector('.btn-label') : null;
+    const topicInput = document.getElementById('formTopic');
+    const mailtoBtn = document.getElementById('mailtoFallbackBtn');
 
-    const endpoint = form.getAttribute('action') || '';
-    const endpointConfigured = endpoint && !endpoint.includes('[YOUR_FORMSPREE_FORM_ID]');
+    document.querySelectorAll('.inquiry-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.inquiry-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        if (topicInput) topicInput.value = pill.dataset.topic || 'General Inquiry';
+      });
+    });
 
-    function setNote(text, kind) {
-      note.textContent = text;
-      note.style.color = kind === 'error' ? 'var(--ember)' : 'var(--signal)';
+    if (mailtoBtn && form) {
+      mailtoBtn.addEventListener('click', () => {
+        const topic = topicInput ? topicInput.value : 'Portfolio Inquiry';
+        const name = (form.name && form.name.value.trim()) || '';
+        const subjectVal = (form.subject && form.subject.value.trim()) || topic;
+        const msgVal = (form.message && form.message.value.trim()) || '';
+        const body = `${msgVal}${name ? `\n\n— ${name}` : ''}`;
+        const mailto = `mailto:yadneshsaindane7@gmail.com?subject=${encodeURIComponent(`[${topic}] ${subjectVal}`)}&body=${encodeURIComponent(body)}`;
+        window.location.href = mailto;
+      });
     }
 
-    function setLoading(isLoading) {
-      if (!submitBtn) return;
-      submitBtn.disabled = isLoading;
-      submitBtn.style.opacity = isLoading ? '0.6' : '';
-      submitBtn.style.cursor = isLoading ? 'wait' : '';
-      if (btnLabel) btnLabel.textContent = isLoading ? 'Transmitting…' : 'Transmit Message';
+    if (!form) return;
+
+    function showStatus(message, kind) {
+      if (!status) return;
+      status.textContent = message;
+      status.className = 'form-status ' + kind;
     }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      const name = form.name.value.trim();
-      const email = form.email.value.trim();
-      const message = form.message.value.trim();
-      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const name = (form.name && form.name.value) ? form.name.value.trim() : '';
+      const email = (form.email && form.email.value) ? form.email.value.trim() : '';
+      const message = (form.message && form.message.value) ? form.message.value.trim() : '';
 
-      if (!name || !emailOk || !message) {
-        setNote('Please fill in your name, a valid email, and a message.', 'error');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!name) {
+        showStatus('Please enter your name.', 'error');
+        form.name.focus();
+        return;
+      }
+      if (!email || !emailRegex.test(email)) {
+        showStatus('Please provide a valid email address.', 'error');
+        form.email.focus();
+        return;
+      }
+      if (!message || message.length < 6) {
+        showStatus('Please enter a message (at least 6 characters).', 'error');
+        form.message.focus();
         return;
       }
 
-      if (!endpointConfigured) {
-        setNote('Form is not connected yet — add your Formspree form ID in index.html.', 'error');
-        console.warn('[contact form] Replace [YOUR_FORMSPREE_FORM_ID] in the form action with your real Formspree form ID.');
-        return;
-      }
-
-      setLoading(true);
-      setNote('', 'info');
+      const endpoint = form.getAttribute('action');
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnLabel) btnLabel.textContent = 'Transmitting…';
+      showStatus('Sending signal…', 'success');
 
       try {
         const response = await fetch(endpoint, {
@@ -331,51 +247,105 @@
         });
 
         if (response.ok) {
-          setNote('Signal sent — thank you, ' + name.split(' ')[0] + '. I\u2019ll reply soon.', 'success');
+          showStatus(`Signal received, ${name.split(' ')[0]}! I'll get back to you soon.`, 'success');
           form.reset();
         } else {
-          const data = await response.json().catch(() => null);
-          const msg = data && data.errors && data.errors.length
-            ? data.errors.map(err => err.message).join(', ')
-            : 'Something went wrong sending that — please try again or email me directly.';
-          setNote(msg, 'error');
+          showStatus('Delivery unavailable right now — click "Email App" to send directly to yadneshsaindane7@gmail.com.', 'error');
         }
-      } catch (err) {
-        setNote('Network error — please check your connection and try again.', 'error');
+      } catch {
+        showStatus('Network error — click "Email App" to send directly to yadneshsaindane7@gmail.com.', 'error');
       } finally {
-        setLoading(false);
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnLabel) btnLabel.textContent = 'Send a Signal';
       }
     });
   }
 
   /* ---------------------------------------------------------------------
-     MODULE: Footer (year + back-to-top)
+     6b. INLINE AUDIO PLAYER (PEHLI BAAR)
+     --------------------------------------------------------------------- */
+  function initAudioPlayer() {
+    const audio = document.getElementById('pehliBaarAudio');
+    const playBtn = document.getElementById('audioPlayBtn');
+    const progress = document.getElementById('audioProgress');
+    const progressFill = document.getElementById('audioProgressFill');
+    const timeEl = document.getElementById('audioTime');
+    if (!audio || !playBtn || !progress || !progressFill || !timeEl) return;
+
+    const iconPlay = playBtn.querySelector('.icon-play');
+    const iconPause = playBtn.querySelector('.icon-pause');
+
+    function fmt(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function syncIcons(playing) {
+      if (iconPlay) iconPlay.style.display = playing ? 'none' : 'block';
+      if (iconPause) iconPause.style.display = playing ? 'block' : 'none';
+      playBtn.setAttribute('aria-label', playing ? 'Pause Pehli Baar' : 'Play Pehli Baar');
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+      timeEl.textContent = `0:00 / ${fmt(audio.duration)}`;
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+      progressFill.style.width = `${pct}%`;
+      progress.setAttribute('aria-valuenow', String(Math.round(pct)));
+      timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+    });
+
+    audio.addEventListener('ended', () => {
+      syncIcons(false);
+      progressFill.style.width = '0%';
+    });
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => syncIcons(true)).catch(() => {});
+      } else {
+        audio.pause();
+        syncIcons(false);
+      }
+    });
+
+    progress.addEventListener('click', (e) => {
+      if (!audio.duration) return;
+      const rect = progress.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     7. FOOTER
      --------------------------------------------------------------------- */
   function initFooter() {
     const yearEl = document.getElementById('currentYear');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    const btn = document.getElementById('backToTop');
-    if (btn) {
-      btn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    const backToTop = document.getElementById('backToTopLink');
+    if (backToTop) {
+      backToTop.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
   }
 
-  /* ---------------------------------------------------------------------
-     INIT
-     --------------------------------------------------------------------- */
   document.addEventListener('DOMContentLoaded', () => {
-    initPreloader();
     initScrollProgress();
-    initCursor();
-    initConstellationNav();
-    initHero();
-    initReveal();
-    initMagnetic();
-    initTilt();
+    initNavigation();
+    initSpotlightCards();
+    initScrollReveal();
+    initProjectFilters();
+    initCopyEmail();
     initContactForm();
+    initAudioPlayer();
     initFooter();
   });
 })();

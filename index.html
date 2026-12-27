@@ -1,549 +1,947 @@
 <!DOCTYPE html>
-<!--
-  ===========================================================================
-  WAYFINDER — A CARTOGRAPHER'S PORTFOLIO
-  ===========================================================================
-  Customized for Yadnesh Saindane — CEO, Founder, Full-Stack Developer & Writer
-  ===========================================================================
--->
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yadnesh Saindane | Portfolio</title>
-<meta name="google-site-verification" content="ATrN_qT7y4I5y224zp-GbeF2jXg_6JoiWQLikp1HgSM" />
-<meta name="description" content="Yadnesh Saindane — CEO & Founder of HibroLabProductions. TYBCA Student, Full-Stack Software Engineer, and Creative Writer based in Nashik.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yadnesh Saindane — Software Developer</title>
+  <meta name="description"
+    content="Portfolio of Yadnesh Saindane — Software Developer and TYBCA student in Nashik, India. Builder of Maarg Saarthi (Aavishkar selected), VaastuDesk CRM, EcoLoop, and Hyperion AI.">
+  <meta name="author" content="Yadnesh Saindane">
+  <link rel="canonical" href="https://ys-portfolio-eta.vercel.app/">
+  <meta name="google-site-verification" content="google044f3888909a9645.html">
 
-<!-- Fonts: Syne (Display), Plus Jakarta Sans (Body), JetBrains Mono (Data/Labels) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ys-portfolio-eta.vercel.app/">
+  <meta property="og:title" content="Yadnesh Saindane — Software Developer">
+  <meta property="og:description"
+    content="Cross-platform mobile apps, full-stack SaaS systems, and AI engineering. Projects in Flutter, Next.js, FastAPI, Supabase, and PostgreSQL.">
 
-<link rel="stylesheet" href="style.css">
+  <!-- Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2307090d'/><rect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%2338bdf8' stroke-opacity='0.35'/><text x='16' y='21' font-family='system-ui,sans-serif' font-weight='700' font-size='13' fill='%2338bdf8' text-anchor='middle'>YS</text></svg>">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!-- =======================================================================
-     PRELOADER
-     ======================================================================= -->
-<div class="preloader" id="preloader" aria-hidden="true">
-  <svg class="preloader__mark" viewBox="0 0 160 160" fill="none">
-    <circle class="preloader__ring" cx="80" cy="80" r="64" />
-    <text class="preloader__letters" x="80" y="98" text-anchor="middle">Y S</text>
-  </svg>
-  <p class="preloader__status"><span id="preloaderPct">0</span>% — charting the page</p>
-</div>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-bar" aria-hidden="true">
+    <div class="scroll-bar__fill" id="scrollBarFill"></div>
+  </div>
 
-<!-- Fixed scroll-progress bar -->
-<div class="scrollbar" aria-hidden="true"><div class="scrollbar__fill" id="scrollFill"></div></div>
+  <!-- Primary Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <a href="#hero" class="nav-brand" aria-label="Yadnesh Saindane Home">
+        <span class="nav-brand-avatar">YS</span>
+        <span class="nav-brand-text">Yadnesh Saindane</span>
+      </a>
 
-<!-- Custom cursor -->
-<div class="cursor" id="cursor" aria-hidden="true">
-  <div class="cursor__dot"></div>
-  <div class="cursor__ring"></div>
-</div>
-<canvas id="cursorTrail" aria-hidden="true"></canvas>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#lab" class="nav-link">Building</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
 
-<!-- =======================================================================
-     CONSTELLATION NAV
-     ======================================================================= -->
-<nav class="constellation" aria-label="Section navigation">
-  <svg class="constellation__line" width="2" height="100%" preserveAspectRatio="none" aria-hidden="true">
-    <line x1="1" y1="0" x2="1" y2="100%" class="constellation__track"/>
-    <line x1="1" y1="0" x2="1" y2="0" class="constellation__progress" id="constellationProgress"/>
-  </svg>
-  <ul class="constellation__list" id="constellationList">
-    <li><a href="#hero" data-label="Origin" class="is-active"><span class="constellation__dot"></span><span class="constellation__tag">Origin</span></a></li>
-    <li><a href="#about" data-label="Profile"><span class="constellation__dot"></span><span class="constellation__tag">Profile</span></a></li>
-    <li><a href="#skills" data-label="Stack"><span class="constellation__dot"></span><span class="constellation__tag">Stack</span></a></li>
-    <li><a href="#projects" data-label="Works"><span class="constellation__dot"></span><span class="constellation__tag">Works</span></a></li>
-    <li><a href="#achievements" data-label="Marks"><span class="constellation__dot"></span><span class="constellation__tag">Marks</span></a></li>
-    <li><a href="#contact" data-label="Signal"><span class="constellation__dot"></span><span class="constellation__tag">Signal</span></a></li>
-  </ul>
-</nav>
-
-<!-- Top utility bar -->
-<header class="topbar">
-  <a href="#hero" class="topbar__mark">Y S<span>·</span></a>
-  <button class="topbar__menu" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
-    <span></span><span></span><span></span>
-  </button>
-</header>
-
-<!-- Mobile menu -->
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <ul>
-    <li><a href="#hero">01 — Origin</a></li>
-    <li><a href="#about">02 — Profile</a></li>
-    <li><a href="#skills">03 — Stack</a></li>
-    <li><a href="#projects">04 — Works</a></li>
-    <li><a href="#achievements">05 — Marks</a></li>
-    <li><a href="#contact">06 — Signal</a></li>
-  </ul>
-</div>
-
-<main id="top">
-
-  <!-- =====================================================================
-       1. HERO
-       ===================================================================== -->
-  <section class="hero" id="hero">
-    <div class="hero__field" id="heroField" aria-hidden="true"></div>
-
-    <svg class="hero__contour" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
-      <path id="contourPath" d="M-100,400 C200,250 400,550 700,380 C950,240 1100,460 1300,360" />
-    </svg>
-
-    <div class="hero__content">
-      <p class="hero__eyebrow reveal-up"><span class="eyebrow-dot"></span>CEO & Founder, HibroLabProductions</p>
-      <h1 class="hero__name reveal-up" data-delay="1">
-        <span class="hero__name-line" data-speed="0.4">Yadnesh Saindane</span>
-      </h1>
-      <p class="hero__tagline reveal-up" data-delay="2">Just a Nerd & Creative Storyteller</p>
-      <p class="hero__bio reveal-up" data-delay="3">A TYBCA student building complex digital tools by day and crafting fictional worlds through code, songs, and novels by night.</p>
-
-      <div class="hero__actions reveal-up" data-delay="4">
-        <a href="#projects" class="btn btn--primary magnetic">
-          <span>View Projects</span>
+      <div class="nav-actions">
+        <a href="yadnesh%20resume.pdf" class="btn btn-secondary btn-sm" download title="Download Resume">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Resume</span>
         </a>
-        <a href="yadnesh resume.pdf" class="btn btn--ghost magnetic" download>
-          <span>Download Resume</span>
-        </a>
-        <a href="#contact" class="btn btn--text magnetic">
-          <span>Contact Me</span>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H4M11 3V10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-    </div>
 
-    
-  </section>
-
-  <!-- =====================================================================
-       2. ABOUT
-       ===================================================================== -->
-  <section class="about" id="about">
-    <div class="section-head reveal-up">
-      <span class="section-head__eyebrow">02 / Profile</span>
-    </div>
-
-    <div class="about__grid">
-      <div class="about__portrait reveal-up tilt">
-        <div class="about__coords">
-          <div><span>AGE</span><strong>22</strong></div>
-          <div><span>BASE</span><strong>Nashik, Maharashtra</strong></div>
-          <div><span>ROLE</span><strong>CEO & Founder</strong></div>
-          <div><span>COMPANY</span><strong><a href="https://hibrolabs.vercel.app/" style="color:var(--signal); text-decoration:underline;">HibroLabProductions</a></strong></div>
-        </div>
-      </div>
-
-      <div class="about__copy">
-        <p class="about__text reveal-up">I'm a full-stack developer who loves building fast, logical software, but I'm just as passionate about creative writing. As the founder of HibroLabProductions, I focus on creating tools that solve real everyday problems—whether that’s a digital platform helping local farmers manage crops or a secure digital vault for students. When I’m not writing code, I’m usually writing songs, stories, or working on my debut novel.</p>
-
-        <dl class="about__facts">
-          <div class="reveal-up">
-            <dt>Education</dt>
-            <dd>Bachelor of Computer Applications (TYBCA), KTHM College (FY CGPA: 9.56 / SY: Result Awaited)</dd>
-          </div>
-          <div class="reveal-up">
-            <dt>Core Fields</dt>
-            <dd>Full-Stack Web/App Engineering, Data Structures & Algorithms, Creative Literature, Product Development</dd>
-          </div>
-          <div class="reveal-up">
-            <dt>Interests</dt>
-            <dd>System Architecture, Pop Culture, Novel Composition, Audio Engineering, Interface Minimalism</dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       3. SKILLS
-       ===================================================================== -->
-  <section class="skills" id="skills">
-    <div class="section-head reveal-up">
-      <span class="section-head__eyebrow">03 / Stack</span>
-      <h2 class="section-head__title">Instruments Onboard</h2>
-      <p class="section-head__sub">A map of frameworks, systems, and logic languages utilized across production ecosystems.</p>
-    </div>
-
-    <div class="orbit-system reveal-up" id="orbitSystem">
-      <div class="orbit-system__core">
-        <span>Y S</span>
-      </div>
-
-      <!-- Ring 1 — Programming Languages & Foundations -->
-      <div class="orbit orbit--1" style="--ring:1">
-        <div class="orbit__path"></div>
-        <div class="orbit__node" style="--n:0" tabindex="0"><span class="orbit__label">Flutter & Dart</span></div>
-        <div class="orbit__node" style="--n:1" tabindex="0"><span class="orbit__label">Python</span></div>
-        <div class="orbit__node" style="--n:2" tabindex="0"><span class="orbit__label">Java</span></div>
-      </div>
-
-      <!-- Ring 2 — Engineering Core -->
-      <div class="orbit orbit--2" style="--ring:2">
-        <div class="orbit__path"></div>
-        <div class="orbit__node" style="--n:0" tabindex="0"><span class="orbit__label">C / C++</span></div>
-        <div class="orbit__node" style="--n:1" tabindex="0"><span class="orbit__label">DSA</span></div>
-      </div>
-
-      <!-- Ring 3 — Databases & Backend -->
-      <div class="orbit orbit--3" style="--ring:3">
-        <div class="orbit__path"></div>
-        <div class="orbit__node" style="--n:0" tabindex="0"><span class="orbit__label">Supabase</span></div>
-        <div class="orbit__node" style="--n:1" tabindex="0"><span class="orbit__label">Firebase & Firestore</span></div>
-      </div>
-
-      <!-- Ring 4 — Web Frameworks & Version Control -->
-      <div class="orbit orbit--4" style="--ring:4">
-        <div class="orbit__path"></div>
-        <div class="orbit__node" style="--n:0" tabindex="0"><span class="orbit__label">React</span></div>
-        <div class="orbit__node" style="--n:1" tabindex="0"><span class="orbit__label">SQL & PHP</span></div>
-        <div class="orbit__node" style="--n:2" tabindex="0"><span class="orbit__label">Git & GitHub</span></div>
-      </div>
-    </div>
-
-    <!-- Fallback accessibility list -->
-    <ul class="skills__flat" aria-hidden="true">
-      <li>Flutter & Dart</li><li>C / C++</li><li>Python</li>
-      <li>Data Structures & Algorithms</li><li>Java</li>
-      <li>Supabase</li><li>Firebase & Firestore</li>
-      <li>HTML, CSS & JavaScript</li><li>React</li><li>PHP & SQL</li><li>Git & GitHub</li>
-    </ul>
-
-    <div class="skills__other reveal-up">
-      <span class="skills__other-label">Also in the kit</span>
-      <div class="skills__chips">
-        <span class="chip">Creative Writing</span>
-        <span class="chip">Songwriting & Lyric Composition</span>
-        <span class="chip">Novel Structuring</span>
-        <span class="chip">System Architecture</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       4. PROJECTS
-       ===================================================================== -->
-  <section class="projects" id="projects">
-    <div class="section-head reveal-up">
-      <span class="section-head__eyebrow">04 / Works</span>
-      <h2 class="section-head__title">Expeditions</h2>
-      <p class="section-head__sub">Production applications and tools built individually and under HibroLabProductions.</p>
-    </div>
-
-    <div class="projects__grid">
-
-      <!-- PROJECT 1: Agriman -->
-      <article class="project tilt reveal-up">
-        <div class="project__media">
-          <svg class="ph-art" viewBox="0 0 480 300" aria-hidden="true"><rect width="480" height="300" fill="#0c0f20"/><path d="M0 220 L120 140 L240 200 L360 100 L480 170" stroke="var(--signal)" stroke-width="2" fill="none" opacity=".55"/><circle cx="120" cy="140" r="4" fill="var(--ember)"/></svg>
-          <span class="project__status project__status--done">Active</span>
-        </div>
-        <div class="project__body">
-          <span class="project__category">AgriTech Platform</span>
-          <h3 class="project__name">Agriman</h3>
-          <p class="project__desc">A comprehensive digital farming hub designed to maximize crop yield for modern farmers, offering intelligent task management, regional planning data, and ecological optimizations.</p>
-          <ul class="project__features">
-            <li>Dynamic Farm Metrics</li><li>Crop Management</li><li>Resource Optimizer</li>
-          </ul>
-          <div class="project__stack">Flutter, Dart, Firebase, Open-Meteo API</div>
-        <div class="project__links">
-            <a href="#" class="btn btn--small btn--ghost magnetic">Live Demo</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT 2: Cowcare -->
-      <article class="project tilt reveal-up">
-        <div class="project__media">
-          <svg class="ph-art" viewBox="0 0 480 300" aria-hidden="true"><rect width="480" height="300" fill="#0c0f20"/><circle cx="240" cy="150" r="70" fill="none" stroke="var(--ember)" stroke-width="2" opacity=".5"/><circle cx="240" cy="150" r="30" fill="none" stroke="var(--signal)" stroke-width="2" opacity=".7"/></svg>
-          <span class="project__status project__status--done">Active</span>
-        </div>
-        <div class="project__body">
-          <span class="project__category">Livestock Operations</span>
-          <h3 class="project__name">Cowcare</h3>
-          <p class="project__desc">A management system dedicated to cattle health optimization. Tracks medical logs, nutritional requirements, vaccination schedules, and production trends seamlessly.</p>
-          <ul class="project__features">
-            <li>Health Diagnostics</li><li>Nutrition Tracking</li><li>Vaccine Logs</li>
-          </ul>
-          <div class="project__stack">React, Firebase, Tailwind CSS</div>
-          <div class="project__links">
-            <a href="https://cowcare.infinityfreeapp.com/" class="btn btn--small btn--ghost magnetic">Live Demo</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT 3: Local Market -->
-      <article class="project tilt reveal-up">
-        <div class="project__media">
-          <svg class="ph-art" viewBox="0 0 480 300" aria-hidden="true"><rect width="480" height="300" fill="#0c0f20"/><rect x="120" y="80" width="240" height="140" rx="6" fill="none" stroke="var(--signal)" stroke-width="2" opacity=".5"/><line x1="120" y1="120" x2="360" y2="120" stroke="var(--ember)" stroke-width="1.4" opacity=".5"/></svg>
-          <span class="project__status project__status--done">Active</span>
-        </div>
-        <div class="project__body">
-          <span class="project__category">E-Commerce Ecosystem</span>
-          <h3 class="project__name">Local Market</h3>
-          <p class="project__desc">An inclusive retail engine enabling neighborhood artisans and independent small sellers to list, manage inventory, and securely sell products straight to regional consumers.</p>
-          <ul class="project__features">
-            <li>Merchant Dashboard</li><li>Secure Checkouts</li><li>Localized Filters</li>
-          </ul>
-          <div class="project__stack">PHP, SQL, Javascript, HTML/CSS</div>
-          <div class="project__links">
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT 4: BCA Vault -->
-      <article class="project tilt reveal-up">
-        <div class="project__media">
-          <svg class="ph-art" viewBox="0 0 480 300" aria-hidden="true"><rect width="480" height="300" fill="#0c0f20"/><path d="M60 240 L160 60 L260 240 L360 60 L460 240" stroke="var(--signal)" stroke-width="2" fill="none" opacity=".45"/></svg>
-          <span class="project__status project__status--done">Active</span>
-        </div>
-        <div class="project__body">
-          <span class="project__category">Secure EdTech Infrastructure</span>
-          <h3 class="project__name">BCA Vault</h3>
-          <p class="project__desc">An authorized-access repository crafted specifically for computer science undergraduates to store, preserve, and locate essential files, lecture notes, and critical review materials.</p>
-          <ul class="project__features">
-            <li>Role-Based Access</li><li>Document Viewer</li><li>Fast Index Querying</li>
-          </ul>
-          <div class="project__stack">Supabase, React, Express, Node.js</div>
-          <div class="project__links">
-            <a href="https://bca-for-friends.vercel.app/" class="btn btn--small btn--ghost magnetic">Live Demo</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT 5: Anitale -->
-      <article class="project tilt reveal-up">
-        <div class="project__media">
-          <svg class="ph-art" viewBox="0 0 480 300" aria-hidden="true"><circle cx="160" cy="170" r="50" fill="none" stroke="var(--ember)" stroke-width="2" opacity=".5"/><circle cx="320" cy="130" r="50" fill="none" stroke="var(--signal)" stroke-width="2" opacity=".5"/></svg>
-          <span class="project__status project__status--done">Active</span>
-        </div>
-        <div class="project__body">
-          <span class="project__category">Entertainment Tracking Journal</span>
-          <h3 class="project__name">Anitale</h3>
-          <p class="project__desc">A detailed metadata dashboard and digital diary designed for animation aficionados. Keep precise track of completed watch-lists, logs, scores, and personal text reflections.</p>
-          <ul class="project__features">
-            <li>Dynamic Watchlist</li><li>Personal Scoring</li><li>Collection Metrics</li>
-          </ul>
-          <div class="project__stack">React, Supabase, TailWind CSS</div>
-          <div class="project__links">
-            <a href="https://ani-tale.vercel.app/" class="btn btn--small btn--ghost magnetic">Live Demo</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT 6: Quizzer -->
-      <article class="project tilt reveal-up">
-        <div class="project__media">
-          <svg class="ph-art" viewBox="0 0 480 300" aria-hidden="true"><path d="M40 150 H440" stroke="var(--signal)" stroke-width="1.4" opacity=".4"/><path d="M240 30 V270" stroke="var(--ember)" stroke-width="1.4" opacity=".4"/><circle cx="240" cy="150" r="46" fill="none" stroke="var(--signal)" stroke-width="2" opacity=".6"/></svg>
-          <span class="project__status project__status--done">Active</span>
-        </div>
-        <div class="project__body">
-          <span class="project__category">Interactive Media Architecture</span>
-          <h3 class="project__name">Quizzer</h3>
-          <p class="project__desc">A high-fidelity quiz mechanics game engineered for pop culture and media nerds. Features complex time-trials, high score calculations, and robust multi-category data structures.</p>
-          <ul class="project__features">
-            <li>Real-time Countdown</li><li>Leaderboards</li><li>State Persistence</li>
-          </ul>
-          <div class="project__stack">Java, Android SDK / OOP Design Patterns</div>
-          <div class="project__links">
-            <a href="https://quizzer-phi-pearl.vercel.app/" class="btn btn--small btn--ghost magnetic">Live Demo</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT 7: Chatbird -->
-      <article class="project tilt reveal-up">
-        <div class="project__media">
-          <svg class="ph-art" viewBox="0 0 480 300" aria-hidden="true"><rect width="480" height="300" fill="#0b0d1a"/><circle cx="120" cy="150" r="10" fill="var(--signal)" opacity=".4"/><circle cx="360" cy="150" r="10" fill="var(--ember)" opacity=".4"/><path d="M130 150 H350" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/></svg>
-          <span class="project__status project__status--progress">In Development</span>
-        </div>
-        <div class="project__body">
-          <span class="project__category">Communication Platform</span>
-          <h3 class="project__name">Chatbird</h3>
-          <p class="project__desc">A real-time messaging web interface ensuring instantaneous state mutations, multi-room chat functionality, and custom friend connections.</p>
-          <ul class="project__features">
-            <li>Reactive Messaging</li><li>Firestore Observers</li><li>Clean Session Auth</li>
-          </ul>
-          <div class="project__stack">React, Firebase Firestore, JS</div>
-          <div class="project__links">
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT 8: Custom Web Browser -->
-      <article class="project tilt reveal-up">
-        <div class="project__media">
-          <svg class="ph-art" viewBox="0 0 480 300" aria-hidden="true"><rect width="480" height="300" fill="#0b0d1a"/><path d="M140 80 H340 V220 H140 Z" fill="none" stroke="var(--signal)" stroke-width="1.5"/><circle cx="160" cy="100" r="4" fill="var(--ember)"/></svg>
-          <span class="project__status project__status--progress">In Development</span>
-        </div>
-        <div class="project__body">
-          <span class="project__category">Systems & Network Utility</span>
-          <h3 class="project__name">Hyperion Browser</h3>
-          <p class="project__desc">An experimental custom web client optimizing asset caching, tab isolation, and memory overhead footprints akin to lightweight modern browsers.</p>
-          <ul class="project__features">
-            <li>Memory Management</li><li>Sandbox Rendering</li><li>Optimized Caching</li>
-          </ul>
-          <div class="project__stack">Python, PyQt / C++ Engine Core</div>
-          <div class="project__links">
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT 9: Hibro Editor -->
-      <article class="project tilt reveal-up">
-        <div class="project__media">
-          <svg class="ph-art" viewBox="0 0 480 300" aria-hidden="true"><rect width="480" height="300" fill="#0b0d1a"/><line x1="80" y1="60" x2="200" y2="60" stroke="var(--signal)" stroke-width="2"/><line x1="80" y1="100" x2="300" y2="100" stroke="currentColor"/><line x1="80" y1="140" x2="240" y2="140" stroke="var(--ember)"/></svg>
-          <span class="project__status project__status--progress">In Development</span>
-        </div>
-        <div class="project__body">
-          <span class="project__category">Desktop Utility Software</span>
-          <h3 class="project__name">Hibro Editor</h3>
-          <p class="project__desc">A powerful, raw text editing application styled with developer productivity configurations, high speed file parsing, and zero bloating footprint.</p>
-          <ul class="project__features">
-            <li>Syntax Structuring</li><li>Multi-Tab Buffers</li><li>High IO File Read</li>
-          </ul>
-          <div class="project__stack">C++, WxWidgets / Java Swing Core</div>
-          <div class="project__links">
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT 10: Custom Core AI -->
-      <article class="project tilt reveal-up">
-        <div class="project__media">
-          <svg class="ph-art" viewBox="0 0 480 300" aria-hidden="true"><rect width="480" height="300" fill="#0b0d1a"/><circle cx="240" cy="150" r="50" fill="none" stroke="var(--signal)" stroke-width="1.5"/><path d="M240 100 V200 M190 150 H290" stroke="var(--ember)" stroke-width="1"/></svg>
-          <span class="project__status project__status--progress">Training Model</span>
-        </div>
-        <div class="project__body">
-          <span class="project__category">Machine Learning Architecture</span>
-          <h3 class="project__name">Core AI Engine</h3>
-          <p class="project__desc">An internal neural agent in deployment stages. Currently being trained with custom text corpuses to handle predictive heuristics and natural context logic mapping.</p>
-          <ul class="project__features">
-            <li>Custom Tokenizer</li><li>Heuristic Mapping</li><li>Weight Iterations</li>
-          </ul>
-          <div class="project__stack">Python, NumPy, PyTorch Foundations</div>
-          <div class="project__links">
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       5. ACHIEVEMENTS
-       ===================================================================== -->
-  <section class="achievements" id="achievements">
-    <div class="section-head reveal-up">
-      <span class="section-head__eyebrow">05 / Achievements</span>
-      <h2 class="section-head__title">Achievements on the Map</h2>
-    </div>
-
-    <div class="achievements__grid">
-      <div class="achievement-card reveal-up">
-        <svg class="achievement-card__icon" viewBox="0 0 40 40" fill="none"><path d="M20 4L24.5 15.2L36 17L27.5 24.8L29.7 36L20 30.2L10.3 36L12.5 24.8L4 17L15.5 15.2L20 4Z" stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round"/></svg>
-        <h3>2nd Runner Up</h3>
-        <p>Recognized for outstanding achievement at the prestigious 4th International Marathi Literature Summit.</p>
-        <time>2026</time>
-      </div>
-      <div class="achievement-card reveal-up">
-        <svg class="achievement-card__icon" viewBox="0 0 40 40" fill="none"><path d="M20 4L24.5 15.2L36 17L27.5 24.8L29.7 36L20 30.2L10.3 36L12.5 24.8L4 17L15.5 15.2L20 4Z" stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round"/></svg>
-        <h3>2nd Place Winner</h3>
-        <p>Secured high ranking positioning in the highly competitive mathematical and computing BC Square Competition.</p>
-        <time>Recent</time>
-      </div>
-      <div class="achievement-card reveal-up">
-        <svg class="achievement-card__icon" viewBox="0 0 40 40" fill="none"><path d="M20 4L24.5 15.2L36 17L27.5 24.8L29.7 36L20 30.2L10.3 36L12.5 24.8L4 17L15.5 15.2L20 4Z" stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round"/></svg>
-        <h3>Certificate of Participation</h3>
-        <p>Successfully designed software solutions during the fast-paced, high-intensity Zomathon Hackathon challenge.</p>
-        <time>Recent</time>
-      </div>
-      <div class="achievement-card reveal-up">
-        <svg class="achievement-card__icon" viewBox="0 0 40 40" fill="none"><path d="M20 4L24.5 15.2L36 17L27.5 24.8L29.7 36L20 30.2L10.3 36L12.5 24.8L4 17L15.5 15.2L20 4Z" stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round"/></svg>
-        <h3>Certificate of Participation</h3>
-        <p>Explored cloud systems and intelligence training configurations inside the Microsoft AI Hackathon.</p>
-        <time>Recent</time>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       6. CONTACT
-       ===================================================================== -->
-  <section class="contact" id="contact">
-    <div class="section-head reveal-up">
-      <span class="section-head__eyebrow">06 / Signal</span>
-      <h2 class="section-head__title">Send a Signal</h2>
-      <p class="section-head__sub">Fill in the form, or reach out directly through any channel below.</p>
-    </div>
-
-    <div class="contact__grid">
-      <form class="contact__form reveal-up" id="contactForm" novalidate action="https://formspree.io/f/xlgyrlpy" method="POST">
-        <div class="field">
-          <input type="text" id="cf-name" name="name" required placeholder=" ">
-          <label for="cf-name">Your name</label>
-        </div>
-        <div class="field">
-          <input type="email" id="cf-email" name="email" required placeholder=" ">
-          <label for="cf-email">Your email</label>
-        </div>
-        <div class="field">
-          <input type="text" id="cf-subject" name="subject" placeholder=" ">
-          <label for="cf-subject">Subject</label>
-        </div>
-        <div class="field">
-          <textarea id="cf-message" name="message" rows="4" required placeholder=" "></textarea>
-          <label for="cf-message">Message</label>
-        </div>
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-        <button type="submit" class="btn btn--primary magnetic" id="contactSubmit">
-          <span class="btn__label">Transmit Message</span>
+        <button class="nav-mobile-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
-        <p class="contact__form-note" id="contactNote" role="status" aria-live="polite"></p>
-      </form>
-
-      <div class="contact__details reveal-up">
-        <a class="contact__line" href="mailto:yadneshsaindane7@gmail.com">
-          <span>Email</span><strong>yadneshsaindane7@gmail.com</strong>
-        </a>
-        <a class="contact__line" href="tel:+917219166304">
-          <span>Phone</span><strong>+91 7219166304</strong>
-        </a>
-        <div class="contact__line">
-          <span>Based in</span><strong>Nashik, MH, India</strong>
-        </div>
-
-        <div class="socials">
-          <a href="http://www.linkedin.com/in/yadneshkumar0208" class="socials__link magnetic" aria-label="LinkedIn" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.1 1.43-2.1 2.9V21h-4V9z"/></svg>
-          </a>
-          <a href="https://github.com/yadneshaindane7-boop" class="socials__link magnetic" aria-label="GitHub" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.07.78 2.15v3.19c0 .3.21.66.79.55A11.5 11.5 0 0023.5 12c0-6.35-5.15-11.5-11.5-11.5z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/283march" class="socials__link magnetic" aria-label="Instagram" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 2 .25 2.7.53.7.27 1.3.65 1.9 1.25.6.6.97 1.2 1.25 1.9.28.7.47 1.5.53 2.7.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 2-.53 2.7a5.2 5.2 0 01-1.25 1.9 5.2 5.2 0 01-1.9 1.25c-.7.28-1.5.47-2.7.53-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-2-.25-2.7-.53a5.2 5.2 0 01-1.9-1.25 5.2 5.2 0 01-1.25-1.9c-.28-.7-.47-1.5-.53-2.7C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-2 .53-2.7.27-.7.65-1.3 1.25-1.9a5.2 5.2 0 011.9-1.25c.7-.28 1.5-.47 2.7-.53C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.52 0-4.76.07-1 .05-1.6.22-1.97.36-.5.2-.85.42-1.22.8-.38.37-.6.72-.8 1.22-.14.37-.31.97-.36 1.97C2.8 9.48 2.8 9.85 2.8 13s0 3.52.07 4.76c.05 1 .22 1.6.36 1.97.2.5.42.85.8 1.22.37.38.72.6 1.22.8.37.14.97.31 1.97.36 1.24.06 1.61.07 4.76.07s3.52 0 4.76-.07c1-.05 1.6-.22 1.97-.36.5-.2.85-.42 1.22-.8.38-.37.6-.72.8-1.22.14-.37.31-.97.36-1.97.06-1.24.07-1.61.07-4.76s0-3.52-.07-4.76c-.05-1-.22-1.6-.36-1.97a3.4 3.4 0 00-.8-1.22 3.4 3.4 0 00-1.22-.8c-.37-.14-.97-.31-1.97-.36C15.52 4 15.15 4 12 4zm0 3.5a5.5 5.5 0 110 11 5.5 5.5 0 010-11zm0 1.8a3.7 3.7 0 100 7.4 3.7 3.7 0 000-7.4zm5.7-2a1.3 1.3 0 11-2.6 0 1.3 1.3 0 012.6 0z"/></svg>
-          </a>
-        </div>
       </div>
     </div>
-  </section>
+  </header>
 
-</main>
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-menu-drawer" id="mobileMenu" aria-hidden="true">
+    <a href="#projects">Projects</a>
+    <a href="#lab">Currently Building</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Technical Skills</a>
+    <a href="#education">Education &amp; Honors</a>
+    <a href="#contact">Contact</a>
+    <div class="mobile-drawer-footer">
+      <a href="yadnesh%20resume.pdf" class="btn btn-primary" download style="width:100%; justify-content:center;">
+        Download Resume (PDF)
+      </a>
+    </div>
+  </div>
 
-<!-- ===========================================================================
+  <main>
+
+    <!-- =====================================================================
+       HERO SECTION
+       ===================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <h1 class="hero-title">
+            Yadnesh Saindane
+            <span class="hero-role-line">Full-Stack &amp; Mobile Systems Engineer</span>
+          </h1>
+
+          <p class="hero-bio">
+            Third-year BCA student and Founder at <strong>HibroLab Productions</strong>. I architect and ship production software—from GIS road-intelligence apps with modified A* routing to multi-tenant real estate CRMs and circular electronics platforms.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Selected Work</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="yadnesh%20resume.pdf" class="btn btn-secondary" download>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Resume (PDF)</span>
+            </a>
+            <a href="#contact" class="btn btn-ghost">Send a Signal &rarr;</a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/yadneshsaindane7-boop" target="_blank" rel="noopener noreferrer" class="hero-social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/yadnesh-saindane-b59324443" target="_blank" rel="noopener noreferrer" class="hero-social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <button type="button" class="hero-social-link copy-email-btn" data-email="yadneshsaindane7@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>yadneshsaindane7@gmail.com</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Engineering Telemetry Strip -->
+        <div class="metrics-strip">
+          <div class="metric-item">
+            <span class="metric-value">9+</span>
+            <span class="metric-label">Shipped &amp; Production Apps</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">Aavishkar</span>
+            <span class="metric-label">Institute &amp; District Selected</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">Hyperion</span>
+            <span class="metric-label">Active AI System Build</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">ML + Full-Stack</span>
+            <span class="metric-label">Intern &amp; Founder Experience</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+       PROJECTS SECTION
+       ===================================================================== -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">01 / Selected Engineering Work</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">
+            Production web platforms, cross-platform mobile apps, and real-time systems built from architecture to deployment.
+          </p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="project-filters" role="tablist" aria-label="Filter projects by category">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (9)</button>
+          <button class="filter-btn" data-filter="mobile" role="tab" aria-selected="false">Mobile &amp; GIS</button>
+          <button class="filter-btn" data-filter="saas" role="tab" aria-selected="false">Full-Stack &amp; SaaS</button>
+          <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web Apps &amp; Systems</button>
+        </div>
+
+        <!-- Bento Projects Grid (9 Projects) -->
+        <div class="projects-grid" id="projectsGrid">
+
+          <!-- 1. Maarg Saarthi (Most Highlighted Project Card) -->
+          <article class="project-card project-highlight spotlight-card" data-category="mobile saas">
+            <div class="project-card-top">
+              <div class="project-badges-row">
+                <span class="pill-badge award">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  Selected · Aavishkar Institute Level Competition
+                </span>
+                <span class="pill-badge progress"><span class="status-dot"></span> Highlighted Project</span>
+              </div>
+              <span class="project-card-category">GIS &amp; Smart Navigation</span>
+            </div>
+
+            <div class="highlight-body">
+              <div class="highlight-main">
+                <h3 class="project-card-title">Maarg Saarthi</h3>
+                <p class="project-card-desc">
+                  Real-time road incident reporting and dynamic alternative-routing mobile application engineered for Nashik commuters and Kumbh Mela traffic management. Won college and district rounds to be selected for the <strong>2026–27 university-level Aavishkar Research Competition</strong> at Savitribai Phule Pune University (SPPU). Implements a <strong>modified A* routing algorithm</strong> that accounts for live road closures, construction zones, and community-reported hazards.
+                </p>
+              </div>
+              <ul class="highlight-points">
+                <li>Modified A* hazard-aware pathfinding engine</li>
+                <li>Supabase PostgreSQL + Row-Level Security (RLS)</li>
+                <li>Flutter, Riverpod &amp; OpenStreetMap live GPS</li>
+                <li>Ongoing: Dynamic rerouting, FCM alerts &amp; offline caching</li>
+              </ul>
+            </div>
+
+            <div class="project-card-stack">
+              <span class="tag-pill">Flutter</span>
+              <span class="tag-pill">Dart</span>
+              <span class="tag-pill">Modified A*</span>
+              <span class="tag-pill">Supabase</span>
+              <span class="tag-pill">PostgreSQL</span>
+              <span class="tag-pill">Riverpod</span>
+              <span class="tag-pill">OpenStreetMap</span>
+            </div>
+
+            <div class="project-card-links">
+              <a href="https://github.com/yadneshsaindane7-boop/the-map-project" target="_blank" rel="noopener noreferrer" class="project-card-link primary">
+                <span>Inspect Repository</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+              <span class="project-card-meta">yadneshsaindane7-boop/the-map-project</span>
+            </div>
+          </article>
+
+          <!-- 2. VaastuDesk -->
+          <article class="project-card featured-secondary spotlight-card" data-category="saas">
+            <div class="project-card-top">
+              <span class="project-card-category">Real Estate CRM · Live Product</span>
+              <span class="pill-badge active"><span class="status-dot"></span> Live</span>
+            </div>
+            <h3 class="project-card-title">VaastuDesk</h3>
+            <p class="project-card-desc">
+              Production-grade CRM software for real estate agents and brokers to manage client pipelines, WhatsApp &amp; call inquiries, site visits, and follow-ups across 1BHK, 2BHK, 3BHK, Commercial, Plots, and Rentals.
+            </p>
+            <div class="project-card-stack">
+              <span class="tag-pill">Next.js</span>
+              <span class="tag-pill">TypeScript</span>
+              <span class="tag-pill">FastAPI</span>
+              <span class="tag-pill">Python</span>
+            </div>
+            <div class="project-card-links">
+              <a href="https://vaastu-desk.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card-link primary">
+                <span>Live Website</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+              <a href="https://github.com/yadneshsaindane7-boop/VaastuDesk" target="_blank" rel="noopener noreferrer" class="project-card-link">
+                <span>GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. EcoLoop -->
+          <article class="project-card featured-secondary spotlight-card" data-category="mobile saas">
+            <div class="project-card-top">
+              <span class="project-card-category">Collab w/ Gaurang Dalal</span>
+              <span class="pill-badge prototype">EleCom Platform</span>
+            </div>
+            <h3 class="project-card-title">EcoLoop</h3>
+            <p class="project-card-desc">
+              Cross-platform circular electronics ecosystem connecting Institutes, Retailers, and Recyclers. Features QR-tagged asset inventory, procurement orders, itemized post-repair billing, e-waste recycling timelines, and <code>.xlsx</code> ledger exports.
+            </p>
+            <div class="project-card-stack">
+              <span class="tag-pill">Flutter</span>
+              <span class="tag-pill">Dart</span>
+              <span class="tag-pill">Supabase</span>
+              <span class="tag-pill">PostgreSQL RPC</span>
+            </div>
+            <div class="project-card-links">
+              <span class="project-card-meta">3-Portal Architecture · Collaborative Build</span>
+            </div>
+          </article>
+
+          <!-- 4. BCA Vault -->
+          <article class="project-card spotlight-card" data-category="saas web">
+            <div class="project-card-top">
+              <span class="project-card-category">Academic Portal</span>
+              <span class="pill-badge active"><span class="status-dot"></span> Live</span>
+            </div>
+            <h3 class="project-card-title">BCA Vault</h3>
+            <p class="project-card-desc">
+              Authenticated academic document portal for CS undergraduates featuring role-based administration, activity analytics, and a custom watermarked PDF.js viewer to protect study archives.
+            </p>
+            <div class="project-card-stack">
+              <span class="tag-pill">React</span>
+              <span class="tag-pill">Supabase</span>
+              <span class="tag-pill">PDF.js</span>
+              <span class="tag-pill">Express</span>
+            </div>
+            <div class="project-card-links">
+              <a href="https://bca-for-friends.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card-link primary">
+                <span>Live Website</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+              <a href="https://github.com/yadneshsaindane7-boop/bca-for-friends" target="_blank" rel="noopener noreferrer" class="project-card-link">
+                <span>GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. AgriMan -->
+          <article class="project-card spotlight-card" data-category="mobile web">
+            <div class="project-card-top">
+              <span class="project-card-category">AgriTech Platform</span>
+              <span class="pill-badge active"><span class="status-dot"></span> Live</span>
+            </div>
+            <h3 class="project-card-title">AgriMan</h3>
+            <p class="project-card-desc">
+              Bilingual farm-management application for tracking fields, plantings, daily tasks, and harvests, paired with live meteorological forecasts via the Open-Meteo API.
+            </p>
+            <div class="project-card-stack">
+              <span class="tag-pill">Flutter</span>
+              <span class="tag-pill">Open-Meteo API</span>
+              <span class="tag-pill">PHP</span>
+              <span class="tag-pill">MySQL</span>
+            </div>
+            <div class="project-card-links">
+              <a href="https://agri-man.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card-link primary">
+                <span>Live Website</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+              <a href="https://github.com/yadneshsaindane7-boop/agri-man" target="_blank" rel="noopener noreferrer" class="project-card-link">
+                <span>GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. College Survival Map -->
+          <article class="project-card spotlight-card" data-category="mobile web">
+            <div class="project-card-top">
+              <span class="project-card-category">Interactive Campus GIS</span>
+              <span class="pill-badge prototype">Web GIS</span>
+            </div>
+            <h3 class="project-card-title">College Survival Map</h3>
+            <p class="project-card-desc">
+              Interactive campus &amp; student utility map built to help newcomers locate essential facilities, study spots, and neighborhood services using custom Leaflet layers and Firebase sync.
+            </p>
+            <div class="project-card-stack">
+              <span class="tag-pill">React 19</span>
+              <span class="tag-pill">Leaflet</span>
+              <span class="tag-pill">Firebase</span>
+              <span class="tag-pill">Tailwind CSS</span>
+            </div>
+            <div class="project-card-links">
+              <a href="https://github.com/yadneshsaindane7-boop/college-survival-map" target="_blank" rel="noopener noreferrer" class="project-card-link primary">
+                <span>View on GitHub</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 7. CowCare -->
+          <article class="project-card spotlight-card" data-category="web saas">
+            <div class="project-card-top">
+              <span class="project-card-category">Livestock Management</span>
+              <span class="pill-badge active"><span class="status-dot"></span> Live</span>
+            </div>
+            <h3 class="project-card-title">CowCare</h3>
+            <p class="project-card-desc">
+              Cattle records and wellness system engineered to track vaccination schedules, medical diagnostic history, and nutritional dietary plans for improved herd health.
+            </p>
+            <div class="project-card-stack">
+              <span class="tag-pill">PHP</span>
+              <span class="tag-pill">MySQL</span>
+              <span class="tag-pill">React</span>
+              <span class="tag-pill">Firebase</span>
+            </div>
+            <div class="project-card-links">
+              <a href="https://cowcare.infinityfreeapp.com/" target="_blank" rel="noopener noreferrer" class="project-card-link primary">
+                <span>Live Website</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+              <a href="https://github.com/yadneshsaindane7-boop/cowcare" target="_blank" rel="noopener noreferrer" class="project-card-link">
+                <span>GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 8. AniTale -->
+          <article class="project-card spotlight-card" data-category="web">
+            <div class="project-card-top">
+              <span class="project-card-category">Media Ecosystem</span>
+              <span class="pill-badge active"><span class="status-dot"></span> Live</span>
+            </div>
+            <h3 class="project-card-title">AniTale</h3>
+            <p class="project-card-desc">
+              Personal anime tracking journal and discovery ecosystem allowing enthusiasts to search titles, log viewing activity, organize watchlists, and record personal ratings.
+            </p>
+            <div class="project-card-stack">
+              <span class="tag-pill">React</span>
+              <span class="tag-pill">Supabase</span>
+              <span class="tag-pill">REST APIs</span>
+              <span class="tag-pill">JavaScript</span>
+            </div>
+            <div class="project-card-links">
+              <a href="https://ani-tale.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card-link primary">
+                <span>Live Website</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+              <a href="https://github.com/yadneshsaindane7-boop/AniTale" target="_blank" rel="noopener noreferrer" class="project-card-link">
+                <span>GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 9. Local Market -->
+          <article class="project-card spotlight-card" data-category="web saas">
+            <div class="project-card-top">
+              <span class="project-card-category">E-Commerce Engine</span>
+              <span class="pill-badge prototype">Relational DB</span>
+            </div>
+            <h3 class="project-card-title">Local Market</h3>
+            <p class="project-card-desc">
+              Neighborhood commerce platform enabling regional artisans and small local vendors to manage product inventories, showcase catalogs, and connect directly with nearby buyers.
+            </p>
+            <div class="project-card-stack">
+              <span class="tag-pill">PHP</span>
+              <span class="tag-pill">MySQL</span>
+              <span class="tag-pill">JavaScript</span>
+              <span class="tag-pill">HTML5 / CSS3</span>
+            </div>
+            <div class="project-card-links">
+              <a href="https://github.com/yadneshsaindane7-boop/local_market" target="_blank" rel="noopener noreferrer" class="project-card-link primary">
+                <span>View on GitHub</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+       CURRENTLY BUILDING / IN THE LAB SECTION
+       ===================================================================== -->
+    <section id="lab">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">02 / Currently Building</span>
+          <h2 class="section-title">Active R&amp;D</h2>
+          <p class="section-subtitle">
+            Systems currently under active engineering and iterative experimentation.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <article class="lab-card lab-primary spotlight-card">
+            <div class="lab-card-header">
+              <span class="pill-badge progress"><span class="status-dot"></span> Actively Building</span>
+              <span class="lab-tag">AI Engineering</span>
+            </div>
+            <h3>Hyperion</h3>
+            <p class="lab-desc">
+              An AI system currently in active development—focused on intelligent task orchestration, context-aware reasoning, and practical developer/user automation workflows. Designed with modular architecture for fast iteration and real-world utility.
+            </p>
+            <div class="lab-meta-row">
+              <span class="tag-pill">Python</span>
+              <span class="tag-pill">AI / LLM Workflows</span>
+              <span class="tag-pill">System Architecture</span>
+              <span class="tag-pill">In Progress</span>
+            </div>
+          </article>
+
+          <article class="lab-card spotlight-card">
+            <div class="lab-card-header">
+              <span class="pill-badge active"><span class="status-dot"></span> Scaling</span>
+              <span class="lab-tag">University Research</span>
+            </div>
+            <h3>Maarg Saarthi · v2 Routing</h3>
+            <p class="lab-desc">
+              Advancing the Aavishkar-selected GIS platform with dynamic mid-trip rerouting, FCM hazard push alerts, and offline map caching ahead of the university-level showcase.
+            </p>
+            <div class="lab-meta-row">
+              <span class="tag-pill">GraphHopper</span>
+              <span class="tag-pill">FCM</span>
+              <span class="tag-pill">PostGIS</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+       EXPERIENCE SECTION
+       ===================================================================== -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">03 / Experience</span>
+          <h2 class="section-title">Work &amp; Leadership</h2>
+          <p class="section-subtitle">
+            Hands-on engineering roles spanning ML deployment pipelines and full-stack product delivery.
+          </p>
+        </div>
+
+        <div class="timeline-list">
+          <article class="timeline-item spotlight-card">
+            <div class="timeline-aside">
+              <span class="timeline-period">Present</span>
+              <span class="timeline-type">Product &amp; Engineering</span>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <h3>Founder &amp; CEO</h3>
+                <span class="timeline-org">HibroLab Productions</span>
+              </div>
+              <p>
+                Design, architect, and deploy mobile and web applications end-to-end—owning system architecture, relational database design (PostgreSQL, Supabase, MySQL), API integration, and responsive user interfaces.
+              </p>
+              <div class="timeline-tags">
+                <span class="tag-pill">Flutter</span>
+                <span class="tag-pill">Next.js</span>
+                <span class="tag-pill">Supabase</span>
+                <span class="tag-pill">System Design</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item spotlight-card">
+            <div class="timeline-aside">
+              <span class="timeline-period">Dec 2026 – May 2027</span>
+              <span class="timeline-type">6-Month Internship · MVP Samaj</span>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <h3>Robotics Engineer Intern</h3>
+                <span class="timeline-org">Horizon Labs</span>
+              </div>
+              <p>
+                Selected for a 6-month Robotics Engineering internship at <strong>Horizon Labs</strong> (provided by <strong>MVP Samaj</strong>), starting 1 December 2026—focusing on robotics systems, hardware-software integration, and applied engineering workflows.
+              </p>
+              <div class="timeline-tags">
+                <span class="tag-pill">Robotics Engineering</span>
+                <span class="tag-pill">Embedded &amp; Control</span>
+                <span class="tag-pill">MVP Samaj</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item spotlight-card">
+            <div class="timeline-aside">
+              <span class="timeline-period">Nov 2026</span>
+              <span class="timeline-type">Internship</span>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <h3>Machine Learning Engineer Intern</h3>
+                <span class="timeline-org">YuvaIntern</span>
+              </div>
+              <p>
+                Built and submitted a production-oriented <strong>Churn Model Deployment Pipeline</strong> featuring input validation, authentication, drift monitoring, and multi-stage Docker containerization. Earned a Certificate of Experience.
+              </p>
+              <div class="timeline-tags">
+                <span class="tag-pill">Python</span>
+                <span class="tag-pill">MLOps</span>
+                <span class="tag-pill">Docker</span>
+                <span class="tag-pill">Drift Monitoring</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+       TECHNICAL SKILLS SECTION
+       ===================================================================== -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">04 / Technical Stack</span>
+          <h2 class="section-title">Skills &amp; Tooling</h2>
+          <p class="section-subtitle">
+            Languages, frameworks, and infrastructure used across shipped applications.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-category spotlight-card">
+            <h3 class="skill-category-title">Languages</h3>
+            <div class="skill-tags">
+              <span class="tag-pill">Dart</span>
+              <span class="tag-pill">Python</span>
+              <span class="tag-pill">TypeScript</span>
+              <span class="tag-pill">JavaScript (ES6+)</span>
+              <span class="tag-pill">Java</span>
+              <span class="tag-pill">PHP</span>
+              <span class="tag-pill">SQL</span>
+              <span class="tag-pill">C / C++</span>
+            </div>
+          </div>
+
+          <div class="skill-category spotlight-card">
+            <h3 class="skill-category-title">Mobile &amp; Frontend</h3>
+            <div class="skill-tags">
+              <span class="tag-pill">Flutter</span>
+              <span class="tag-pill">Next.js</span>
+              <span class="tag-pill">React</span>
+              <span class="tag-pill">Riverpod</span>
+              <span class="tag-pill">Tailwind CSS</span>
+              <span class="tag-pill">Leaflet / OpenStreetMap</span>
+            </div>
+          </div>
+
+          <div class="skill-category spotlight-card">
+            <h3 class="skill-category-title">Backend &amp; Data</h3>
+            <div class="skill-tags">
+              <span class="tag-pill">Supabase</span>
+              <span class="tag-pill">PostgreSQL + RLS</span>
+              <span class="tag-pill">FastAPI</span>
+              <span class="tag-pill">Node.js &amp; Express</span>
+              <span class="tag-pill">Firebase &amp; Firestore</span>
+              <span class="tag-pill">MySQL</span>
+            </div>
+          </div>
+
+          <div class="skill-category spotlight-card">
+            <h3 class="skill-category-title">Infrastructure &amp; CS</h3>
+            <div class="skill-tags">
+              <span class="tag-pill">Git &amp; GitHub</span>
+              <span class="tag-pill">Docker</span>
+              <span class="tag-pill">RESTful APIs</span>
+              <span class="tag-pill">Linux &amp; WSL</span>
+              <span class="tag-pill">Vercel</span>
+              <span class="tag-pill">DSA &amp; OOP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+       EDUCATION & ACHIEVEMENTS SECTION
+       ===================================================================== -->
+    <section id="education">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">05 / Background</span>
+          <h2 class="section-title">Education &amp; Recognition</h2>
+          <p class="section-subtitle">
+            Academic performance and competitive honors across software engineering, research, and literature.
+          </p>
+        </div>
+
+        <div class="edu-rec-grid">
+          <div class="edu-column">
+            <h3>Academic Background</h3>
+            <div class="edu-card spotlight-card">
+              <h4 class="edu-degree">Bachelor of Computer Applications (BCA)</h4>
+              <p class="edu-college">KTHM College, Nashik</p>
+              <span class="edu-univ">Savitribai Phule Pune University (SPPU) · Third Year (TYBCA)</span>
+
+              <div class="edu-scores">
+                <div class="edu-score-box">
+                  <span class="edu-score-label">First Year CGPA</span>
+                  <span class="edu-score-val">9.56</span>
+                </div>
+                <div class="edu-score-box">
+                  <span class="edu-score-label">Second Year CGPA</span>
+                  <span class="edu-score-val">9.42</span>
+                </div>
+              </div>
+
+              <p class="edu-coursework">
+                <strong>Core Coursework:</strong> Data Structures &amp; Algorithms, Object-Oriented Programming, Database Management Systems, Cloud Computing, Fundamentals of AI, and Software Engineering.
+              </p>
+            </div>
+          </div>
+
+          <div class="rec-column">
+            <h3>Honors &amp; Hackathons</h3>
+            <div class="rec-list">
+
+              <a href="Institute_Level_Aavishkar.pdf" target="_blank" rel="noopener noreferrer" class="rec-item highlight spotlight-card rec-link">
+                <div class="rec-header">
+                  <span class="pill-badge award">Research Finalist</span>
+                  <span class="rec-cert-hint">2026–27 &middot; Certificate &nearr;</span>
+                </div>
+                <h4 class="rec-title">Aavishkar Institute Level Competition — Maarg Saarthi</h4>
+                <p class="rec-desc">
+                  Won college and district rounds; selected for the university-level Aavishkar Research Competition at Savitribai Phule Pune University.
+                </p>
+              </a>
+
+              <a href="BC%C2%B2%202nd%20rank.pdf" target="_blank" rel="noopener noreferrer" class="rec-item spotlight-card rec-link">
+                <div class="rec-header">
+                  <span class="pill-badge progress">2nd Place</span>
+                  <span class="rec-cert-hint">Computing &middot; Certificate &nearr;</span>
+                </div>
+                <h4 class="rec-title">BC Square Competition</h4>
+                <p class="rec-desc">
+                  Awarded 2nd place for algorithmic problem-solving and competitive computing logic.
+                </p>
+              </a>
+
+              <a href="4th%20International%20Marathi%20Literature%20Summit.pdf" target="_blank" rel="noopener noreferrer" class="rec-item spotlight-card rec-link">
+                <div class="rec-header">
+                  <span class="pill-badge progress">2nd Runner-Up</span>
+                  <span class="rec-cert-hint">2026 &middot; Certificate &nearr;</span>
+                </div>
+                <h4 class="rec-title">4th International Marathi Literature Summit</h4>
+                <p class="rec-desc">
+                  Internationally recognized for narrative composition and structured creative storytelling.
+                </p>
+              </a>
+
+              <a href="Coding%20Ninjas%20X%20eternal%20-%20Zomathon%20Certificate%20Yadnesh%20Saindane.pdf" target="_blank" rel="noopener noreferrer" class="rec-item spotlight-card rec-link">
+                <div class="rec-header">
+                  <span class="pill-badge prototype">Hackathons</span>
+                  <span class="rec-cert-hint">Zomathon &amp; Microsoft AI &middot; Certificate &nearr;</span>
+                </div>
+                <h4 class="rec-title">Zomathon &amp; Microsoft AI Hackathon</h4>
+                <p class="rec-desc">
+                  Designed and prototyped cloud-backed AI and rapid-delivery software concepts under strict hackathon constraints.
+                </p>
+              </a>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+       CREATIVE WORKS (MUSIC & LITERATURE)
+       ===================================================================== -->
+    <section id="creative">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">06 / Beyond Code</span>
+          <h2 class="section-title">Music &amp; Literature</h2>
+          <p class="section-subtitle">
+            Outside of engineering, I write and compose original music and long-form fiction.
+          </p>
+        </div>
+
+        <div class="creative-grid">
+          <article class="lab-card spotlight-card">
+            <div class="lab-card-header">
+              <span class="pill-badge active"><span class="status-dot"></span> Original Composition</span>
+              <span class="lab-tag">Songwriter &amp; Composer</span>
+            </div>
+            <h3>Pehli Baar</h3>
+            <p class="lab-desc">
+              Original song written and composed by me—blending lyrical storytelling with melody and arrangement.
+            </p>
+            <div class="audio-player" id="pehliBaarPlayer">
+              <audio id="pehliBaarAudio" src="pehliBaar.mpeg" preload="metadata"></audio>
+              <button type="button" class="audio-play-btn" id="audioPlayBtn" aria-label="Play Pehli Baar">
+                <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+              <div class="audio-track-wrap">
+                <div class="audio-track-top">
+                  <span class="audio-title">Pehli Baar.mpeg</span>
+                  <span class="audio-time" id="audioTime">0:00 / 0:00</span>
+                </div>
+                <div class="audio-progress" id="audioProgress" role="slider" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                  <div class="audio-progress-fill" id="audioProgressFill"></div>
+                </div>
+              </div>
+            </div>
+            <div class="lab-meta-row">
+              <span class="tag-pill">Lyricist</span>
+              <span class="tag-pill">Composer</span>
+              <span class="tag-pill">Original Music</span>
+            </div>
+          </article>
+
+          <article class="lab-card lab-primary spotlight-card">
+            <div class="lab-card-header">
+              <span class="pill-badge progress"><span class="status-dot"></span> Writing in Progress</span>
+              <span class="lab-tag">Book Author</span>
+            </div>
+            <h3>World Goes Cosmic</h3>
+            <p class="lab-desc">
+              An original book currently in progress—exploring expansive narrative world-building and cosmic themes, building on my background in creative literature.
+            </p>
+            <div class="lab-meta-row">
+              <span class="tag-pill">Author</span>
+              <span class="tag-pill">Manuscript</span>
+              <span class="tag-pill">In Progress</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+       CONTACT DESK SECTION
+       ===================================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">07 / Contact Desk</span>
+          <h2 class="section-title">Start a Conversation</h2>
+          <p class="section-subtitle">
+            Hiring for a software engineering role, internship, or want to collaborate? Send a direct request straight to my inbox.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+
+          <div class="contact-channels">
+            <div class="contact-direct-card">
+              <span class="contact-direct-label">Direct Inbox</span>
+              <div class="contact-email-row">
+                <a href="mailto:yadneshsaindane7@gmail.com" class="contact-email-link">yadneshsaindane7@gmail.com</a>
+                <button type="button" class="btn btn-secondary btn-sm copy-email-btn" data-email="yadneshsaindane7@gmail.com">
+                  Copy
+                </button>
+              </div>
+              <p class="contact-direct-note">Typical response time: within 24 hours.</p>
+            </div>
+
+            <a href="tel:+917219166304" class="contact-link-card">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-meta">
+                <span class="contact-meta-label">Phone</span>
+                <span class="contact-meta-val">+91 7219166304</span>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/yadnesh-saindane-b59324443" target="_blank" rel="noopener noreferrer" class="contact-link-card">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              </div>
+              <div class="contact-meta">
+                <span class="contact-meta-label">LinkedIn</span>
+                <span class="contact-meta-val">linkedin.com/in/yadnesh-saindane-b59324443</span>
+              </div>
+            </a>
+
+            <a href="https://github.com/yadneshsaindane7-boop" target="_blank" rel="noopener noreferrer" class="contact-link-card">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </div>
+              <div class="contact-meta">
+                <span class="contact-meta-label">GitHub</span>
+                <span class="contact-meta-val">github.com/yadneshsaindane7-boop</span>
+              </div>
+            </a>
+
+            <div class="contact-link-card">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <div class="contact-meta">
+                <span class="contact-meta-label">Location</span>
+                <span class="contact-meta-val">Nashik, Maharashtra, India</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap">
+            <form id="contactForm" action="https://formspree.io/f/xlgyrlpy" method="POST" novalidate>
+              <div class="inquiry-type-group">
+                <span class="inquiry-label">Inquiry Type</span>
+                <div class="inquiry-pills" id="inquiryPills">
+                  <button type="button" class="inquiry-pill active" data-topic="Job / Internship Opportunity">Job / Internship</button>
+                  <button type="button" class="inquiry-pill" data-topic="Freelance / Client Project">Freelance Build</button>
+                  <button type="button" class="inquiry-pill" data-topic="Project Collaboration">Collaboration</button>
+                  <button type="button" class="inquiry-pill" data-topic="General Inquiry">General</button>
+                </div>
+                <input type="hidden" id="formTopic" name="inquiry_type" value="Job / Internship Opportunity">
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="formName">Name</label>
+                  <input type="text" id="formName" name="name" placeholder="Your name" required>
+                </div>
+                <div class="form-field">
+                  <label for="formEmail">Email</label>
+                  <input type="email" id="formEmail" name="email" placeholder="you@domain.com" required>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="formSubject">Subject</label>
+                <input type="text" id="formSubject" name="subject" placeholder="What's this about?">
+              </div>
+
+              <div class="form-field">
+                <label for="formMessage">Message</label>
+                <textarea id="formMessage" name="message" placeholder="Write your message..." required></textarea>
+              </div>
+
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true">
+
+              <div class="form-actions-row">
+                <button type="submit" class="btn btn-primary" id="formSubmitBtn" style="flex:1;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  <span class="btn-label">Send a Signal</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="mailtoFallbackBtn" title="Compose in your default email app">
+                  <span>Email App</span>
+                </button>
+              </div>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- =====================================================================
      FOOTER
-     =========================================================================== -->
-<footer class="site-footer">
-  <p>Yadnesh Saindane &copy; <span id="currentYear">2026</span></p>
-  <p class="site-footer__msg">Crafted at the intersection of logical systems and creative literature.</p>
-  <button class="back-to-top magnetic" id="backToTop" aria-label="Back to top">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 9.5L8 4.5L13 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
-</footer>
+     ===================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="currentYear">2026</span> Yadnesh Saindane. Engineered in Nashik, India.</p>
+      <div class="footer-nav">
+        <a href="https://github.com/yadneshsaindane7-boop" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/yadnesh-saindane-b59324443" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="yadnesh%20resume.pdf" download>Resume</a>
+        <a href="#hero" id="backToTopLink">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
+
 </html>
